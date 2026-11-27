@@ -1,0 +1,335 @@
+{
+  "name": "zovo-caddy-traefik-config-viewer",
+  "displayName": "Caddy & Traefik Config Viewer",
+  "description": "Inspect Caddyfile, traefik.yml and traefik.toml reverse-proxy configs offline in VS Code: host and path route map, middleware chain, TLS and ACME audit, and upstream health summary with zero cloud calls.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/caddy-traefik-config-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/caddy-traefik-config-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/caddy-traefik-config-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "caddy",
+    "caddyfile",
+    "traefik",
+    "reverse-proxy",
+    "tls",
+    "acme",
+    "devops",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-proxyview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-proxyview.viewer",
+        "displayName": "Caddy & Traefik Config Viewer",
+        "selector": [
+          {
+            "filenamePattern": "Caddyfile"
+          },
+          {
+            "filenamePattern": "*.Caddyfile"
+          },
+          {
+            "filenamePattern": "*.caddy"
+          },
+          {
+            "filenamePattern": "traefik.yml"
+          },
+          {
+            "filenamePattern": "traefik.yaml"
+          },
+          {
+            "filenamePattern": "traefik.toml"
+          },
+          {
+            "filenamePattern": "*.traefik.yml"
+          },
+          {
+            "filenamePattern": "*.traefik.yaml"
+          },
+          {
+            "filenamePattern": "*.traefik.toml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoProxyview.openWith",
+        "title": "Open in Caddy & Traefik Config Viewer",
+        "category": "Caddy & Traefik Config Viewer",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "zovoProxyview.openSample",
+        "title": "Open the Sample Caddyfile",
+        "category": "Caddy & Traefik Config Viewer"
+      },
+      {
+        "command": "zovoProxyview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Caddy & Traefik Config Viewer"
+      },
+      {
+        "command": "zovoProxyview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Caddy & Traefik Config Viewer"
+      },
+      {
+        "command": "zovoProxyview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Caddy & Traefik Config Viewer"
+      },
+      {
+        "command": "zovoProxyview.auditProxyConfig",
+        "title": "Audit proxy TLS, routes & upstreams (Pro, 1 free try)",
+        "category": "Caddy & Traefik Config Viewer"
+      },
+      {
+        "command": "zovoProxyview.diffProxyConfigs",
+        "title": "Compare two proxy configs (Pro, 1 free try)",
+        "category": "Caddy & Traefik Config Viewer"
+      },
+      {
+        "command": "zovoProxyview.exportRouteInventory",
+        "title": "Export route & upstream inventory (Pro, 1 free try)",
+        "category": "Caddy & Traefik Config Viewer"
+      },
+      {
+        "command": "zovoProxyview.zovoPro.auditProxyConfig",
+        "title": "Zovo Pro: Audit proxy TLS, routes & upstreams"
+      },
+      {
+        "command": "zovoProxyview.zovoPro.diffProxyConfigs",
+        "title": "Zovo Pro: Compare two proxy configs"
+      },
+      {
+        "command": "zovoProxyview.zovoPro.exportRouteInventory",
+        "title": "Zovo Pro: Export route & upstream inventory"
+      },
+      {
+        "command": "zovoProxyview.zovoTitle.auditProxyConfig",
+        "title": "Zovo Pro: Audit proxy TLS, routes & upstreams"
+      },
+      {
+        "command": "zovoProxyview.zovoTitle.diffProxyConfigs",
+        "title": "Zovo Pro: Compare two proxy configs"
+      },
+      {
+        "command": "zovoProxyview.zovoTitle.exportRouteInventory",
+        "title": "Zovo Pro: Export route & upstream inventory"
+      },
+      {
+        "command": "zovoProxyview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoProxyview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoProxyview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoProxyview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoProxyview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoProxyview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoProxyview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoProxyview.zovoTitle.auditProxyConfig",
+          "when": "activeCustomEditorId == 'zovo-proxyview.viewer' && config.zovoProxyview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoProxyview.zovoTitle.diffProxyConfigs",
+          "when": "activeCustomEditorId == 'zovo-proxyview.viewer' && config.zovoProxyview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoProxyview.zovoTitle.exportRouteInventory",
+          "when": "activeCustomEditorId == 'zovo-proxyview.viewer' && config.zovoProxyview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoProxyview.openWith",
+          "when": "resourceFilename =~ /^(Caddyfile|.+\\.Caddyfile|.+\\.caddy|traefik\\.(ya?ml|toml)|.+\\.traefik\\.(ya?ml|toml))$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoProxyview.zovoPro.auditProxyConfig",
+          "when": "resourceFilename =~ /^(Caddyfile|.+\\.Caddyfile|.+\\.caddy|traefik\\.(ya?ml|toml)|.+\\.traefik\\.(ya?ml|toml))$/i && !explorerResourceIsFolder && config.zovoProxyview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoProxyview.zovoPro.diffProxyConfigs",
+          "when": "resourceFilename =~ /^(Caddyfile|.+\\.Caddyfile|.+\\.caddy|traefik\\.(ya?ml|toml)|.+\\.traefik\\.(ya?ml|toml))$/i && !explorerResourceIsFolder && config.zovoProxyview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoProxyview.zovoPro.exportRouteInventory",
+          "when": "resourceFilename =~ /^(Caddyfile|.+\\.Caddyfile|.+\\.caddy|traefik\\.(ya?ml|toml)|.+\\.traefik\\.(ya?ml|toml))$/i && !explorerResourceIsFolder && config.zovoProxyview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoProxyview.auditProxyConfig",
+          "when": "config.zovoProxyview.showProTools"
+        },
+        {
+          "command": "zovoProxyview.diffProxyConfigs",
+          "when": "config.zovoProxyview.showProTools"
+        },
+        {
+          "command": "zovoProxyview.exportRouteInventory",
+          "when": "config.zovoProxyview.showProTools"
+        },
+        {
+          "command": "zovoProxyview.zovoPro.auditProxyConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoProxyview.zovoPro.diffProxyConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoProxyview.zovoPro.exportRouteInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoProxyview.zovoTitle.auditProxyConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoProxyview.zovoTitle.diffProxyConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoProxyview.zovoTitle.exportRouteInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Caddy & Traefik Config Viewer",
+      "properties": {
+        "zovoProxyview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Proxy config files up to this size open in Caddy & Traefik Config Viewer."
+        },
+        "zovoProxyview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed routes and blocks shown on one page."
+        },
+        "zovoProxyview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (proxy audit, config diff and route inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoProxyview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 proxy configs open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoProxyview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.proxyview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoProxyview.start",
+        "title": "Get started with Caddy & Traefik Config Viewer",
+        "description": "Inspect Caddyfile, traefik.yml and traefik.toml reverse-proxy configs offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a reverse-proxy config",
+            "description": "Click any Caddyfile, traefik.yml or traefik.toml file in the Explorer, or run Open in Caddy & Traefik Config Viewer.\n[Open the sample Caddyfile](command:zovoProxyview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Caddyfile open in the viewer showing host and path routes, middleware chain, TLS and ACME audit, and upstream health summary."
+            },
+            "completionEvents": [
+              "onCommand:zovoProxyview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

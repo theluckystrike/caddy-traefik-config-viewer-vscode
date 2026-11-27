@@ -1,0 +1,63 @@
+api:
+  dashboard: true
+  insecure: true
+
+entryPoints:
+  web:
+    address: ":80"
+  websecure:
+    address: ":443"
+
+certificatesResolvers:
+  letsencrypt:
+    acme:
+      email: ops@example.com
+      storage: /letsencrypt/acme.json
+      httpChallenge:
+        entryPoint: web
+
+http:
+  routers:
+    api-router:
+      rule: "Host(`api.example.com`) && PathPrefix(`/v1`)"
+      entryPoints:
+        - websecure
+      middlewares:
+        - rate-limit
+        - auth-headers
+      service: api-service
+      tls:
+        certResolver: letsencrypt
+    legacy-router:
+      rule: "Host(`legacy.example.com`)"
+      entryPoints:
+        - web
+      service: legacy-service
+
+  middlewares:
+    rate-limit:
+      rateLimit:
+        average: 100
+        burst: 50
+    auth-headers:
+      headers:
+        stsSeconds: 31536000
+    orphan-strip:
+      stripPrefix:
+        prefixes:
+          - /old
+
+  services:
+    api-service:
+      loadBalancer:
+        servers:
+          - url: "http://10.0.1.10:8080"
+          - url: "http://10.0.1.11:8080"
+        healthCheck:
+          path: /healthz
+          interval: 10s
+    legacy-service:
+      loadBalancer:
+        servers:
+          - url: "http://10.0.2.10:8000"
+          - url: "http://10.0.2.11:8000"

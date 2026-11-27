@@ -1,0 +1,42 @@
+{
+  email ops@example.com
+  admin localhost:2019
+}
+
+(security_headers) {
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+  }
+}
+
+(unused_cors) {
+  header Access-Control-Allow-Origin "*"
+}
+
+api.example.com {
+  import security_headers
+  encode gzip zstd
+  handle_path /v1/* {
+    reverse_proxy 10.0.1.10:8080 10.0.1.11:8080 {
+      lb_policy least_conn
+      health_uri /healthz
+      health_interval 10s
+    }
+  }
+}
+
+app.example.com {
+  import security_headers
+  reverse_proxy 10.0.2.20:3000 10.0.2.21:3000
+}
+
+http://internal.example.local {
+  tls internal
+  reverse_proxy http://10.0.3.15:9000 {
+    transport http {
+      tls_insecure_skip_verify
+    }
+  }
+}

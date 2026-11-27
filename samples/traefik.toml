@@ -1,0 +1,31 @@
+[api]
+  dashboard = true
+  insecure = false
+
+[entryPoints]
+  [entryPoints.web]
+    address = ":80"
+  [entryPoints.websecure]
+    address = ":443"
+
+[certificatesResolvers.le.acme]
+  email = "infra@example.com"
+  storage = "acme.json"
+
+[http.routers.web-app]
+  rule = "Host(`web.example.com`)"
+  entryPoints = ["websecure"]
+  middlewares = ["compress"]
+  service = "web-svc"
+  [http.routers.web-app.tls]
+    certResolver = "le"
+
+[http.middlewares.compress.compress]
+  minResponseBodyBytes = 1024
+
+[http.services.web-svc.loadBalancer]
+  [[http.services.web-svc.loadBalancer.servers]]
+    url = "http://10.0.5.10:3000"
+  [http.services.web-svc.loadBalancer.healthCheck]
+    path = "/ready"
+    interval = "15s"
